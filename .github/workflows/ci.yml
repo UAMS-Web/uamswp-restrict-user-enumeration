@@ -12,6 +12,10 @@ name: CI
 # A weekly `schedule:` runs the full mutation pass beside the per-change runs.
 # `download-archive` runs the synced `check-download-archive.mjs` against the keep-list in
 # `.gitattributes`, so a path that is not the plugin cannot reach the GitHub download unnoticed.
+# `changed-tests` runs a pull request's changed `tests/Unit` files against the base branch's source and
+# writes a per-file report to the job summary. What the report says never fails it; only a comparison that
+# could not run does. Only `tests/Unit` is named, because the other suites need a WordPress
+# core and a database the job does not provide.
 #
 # The `guard` job is the one check the chain does not cover: it refuses a tracked file that
 # could hold a secret or personal data. It runs beside the call and is listed in the `needs:` of `CI`.
@@ -64,6 +68,8 @@ jobs:
       floor-lint-command: php -l uamswp-restrict-user-enumeration.php
       download-archive: true
       download-archive-command: node .claude/skills/download-archive-check/check-download-archive.mjs
+      changed-tests: true
+      changed-tests-paths: tests/Unit
 
   # Refuses a tracked file that could hold a secret or personal data. The same list is in
   # `.githooks/pre-commit`; keep the two in step.
