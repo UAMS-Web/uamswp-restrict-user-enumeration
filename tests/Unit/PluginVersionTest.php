@@ -2,6 +2,8 @@
 
 /**
  * Holds the plugin's version in one place: the header.
+ *
+ * Probe for the changed-tests report; this line is reverted before the merge.
  */
 
 declare(strict_types=1);
