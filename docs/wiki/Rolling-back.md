@@ -1,7 +1,5 @@
 # Rolling back
 
-Written against v1.2.0.
-
 The plugin has to come off a site, or be switched off while something else is ruled out.
 
 ## Delete the file

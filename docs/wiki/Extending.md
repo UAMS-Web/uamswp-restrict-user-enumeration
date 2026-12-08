@@ -1,7 +1,5 @@
 # Extending
 
-Written against v1.2.0.
-
 The plugin has no settings. It exposes one filter, to let a known anonymous consumer through the REST block, and one action, which fires on every refusal. There is no logging by default; the action is the hook for it.
 
 ## `uamswp_rue_block_rest_request` (filter)

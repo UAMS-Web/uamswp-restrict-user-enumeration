@@ -1,7 +1,5 @@
 # Deviations from the spec
 
-Written against v1.2.0.
-
 The plugin was built to [`docs/SPEC.md`](https://github.com/UAMS-Web/uamswp-restrict-user-enumeration/blob/main/docs/SPEC.md). It differs from it in four places, all deliberate, and each is commented at the code that does it. The measurements behind them are in [`docs/AUDIT.md`](https://github.com/UAMS-Web/uamswp-restrict-user-enumeration/blob/main/docs/AUDIT.md).
 
 ## 1. It returns a converted response, not a raw `WP_Error` (FR1)

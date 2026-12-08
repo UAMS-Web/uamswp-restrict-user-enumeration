@@ -1,7 +1,5 @@
 # Troubleshooting
 
-Written against v1.2.0.
-
 - [The users routes still answer 200 after the upload](#the-users-routes-still-answer-200-after-the-upload)
 - [`FAIL batch /wp/v2/users: sub-request reached the handler`](#fail-batch-wpv2users-sub-request-reached-the-handler-this-plugin-is-not-loaded)
 - [`/wp/v2/users` answers 200 with the plugin loaded](#wpv2users-answers-200-with-the-plugin-loaded)
