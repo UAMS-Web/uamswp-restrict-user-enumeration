@@ -1,7 +1,5 @@
 # Acceptance checks
 
-Written against v1.2.0.
-
 `bin/acceptance.sh` checks a live site as a stranger would: anonymous, with no cookies and no credentials. It runs from a laptop, not the server. Pass one origin, or `-f <file>` with one origin per line (`#` starts a comment).
 
 ```bash
