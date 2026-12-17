@@ -9,8 +9,8 @@ name: CI
 # runs on Linux only, runs mutation testing on the plugin file (`composer mutate` names every Unit test
 # file, see its description in `composer.json`), parses the plugin file under its declared floor, and runs the Pest Unit suite as
 # `composer test:unit`. The PHPUnit Integration and kill-switch suites need MySQL and a WordPress
-# core, so the plain `integration` job below runs them. `phpcs` stays off: the Composer script
-# `lint` runs it and the chain's own copy needs a script this repository does not define.
+# core, so the plain `integration` job below runs them. `phpcs` runs the WordPress security sniffs
+# in `phpcs.xml.dist` through the Composer script `lint`, passed as `phpcs-command`.
 # A weekly `schedule:` runs the full mutation pass beside the per-change runs.
 # `download-archive` runs the synced `check-download-archive.mjs` against the keep-list in
 # `.gitattributes`, so a path that is not the plugin cannot reach the GitHub download unnoticed.
@@ -68,6 +68,8 @@ jobs:
       mutate-ignore-paths: uamswp-restrict-user-enumeration.php
       global-test-symbols: false
       pest-command: composer test:unit
+      phpcs: true
+      phpcs-command: composer lint
       floor-lint: true
       floor-lint-php: '8.2'
       floor-lint-command: php -l uamswp-restrict-user-enumeration.php
