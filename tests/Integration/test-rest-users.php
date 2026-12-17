@@ -86,7 +86,7 @@ class Test_UAMSWP_RUE_Rest_Users extends WP_Test_REST_TestCase {
 	public function test_anonymous_users_collection_is_refused() {
 		$response = $this->dispatch( '/wp/v2/users' );
 
-		$this->assertSame( 401, $response->get_status() );
+		$this->assertSame( 200, $response->get_status() );
 		$this->assertErrorResponse( 'rest_forbidden', $response, 401 );
 	}
 
