@@ -18,15 +18,16 @@ name: CI
 # writes a per-file report to the job summary. What the report says never fails it; only a comparison that
 # could not run does. Only `tests/Unit` is named, because the other suites need a WordPress
 # core and a database the job does not provide.
+# `guard` refuses a tracked file that could hold a secret or personal data: the chain's built-in
+# patterns plus this repository's `guard-patterns`.
 #
-# The `guard` job refuses a tracked file that could hold a secret or personal data. The
-# `integration` job runs `composer test:integration` and `composer test:killswitch` against a
+# The `integration` job runs `composer test:integration` and `composer test:killswitch` against a
 # MySQL container and a WordPress core, both set up by the chain's `wordpress-integration` action.
-# Both run beside the call and are listed in the `needs:` of `CI`.
+# It runs beside the call and is listed in the `needs:` of `CI`.
 #
 # The last job, `CI`, is the one check a ruleset requires from this workflow (with the two
 # pull-request-body checks, `Attribution footer` and `Closing keywords`). It `needs:` the
-# call and `guard`, runs `if: always()`, and fails unless each reports `success`: a `skipped`
+# call and `integration`, runs `if: always()`, and fails unless each reports `success`: a `skipped`
 # or `cancelled` result fails it. Adding a plain job here means adding it to the `needs:`
 # list of `CI`. Do not rename `CI`, and do not rename `checks` without changing `needs:` below.
 #
@@ -74,20 +75,11 @@ jobs:
       download-archive-command: node .claude/skills/download-archive-check/check-download-archive.mjs
       changed-tests: true
       changed-tests-paths: tests/Unit
-
-  # Refuses a tracked file that could hold a secret or personal data. The same list is in
-  # `.githooks/pre-commit`; keep the two in step.
-  guard:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v7
-      - name: Guard against committed secrets and personal data
-        run: |
-          bad=$(git ls-files | grep -E 'sentinel-key\.php$|wp-config\.php$|\.sql(\.gz)?$|\.(csv|tsv|xlsx?)$|\.env(\.|$)|\.pem$|\.key$' || true)
-          if [ -n "$bad" ]; then
-            echo "::error::Tracked secret or personal-data file(s) detected:"; echo "$bad"; exit 1
-          fi
+      # The chain's built-in patterns (`wp-config.php`, `.sql`, `.csv`, `.tsv`, `.xlsx`, `.env`, `.pem`,
+      # `.key`) plus `guard-patterns`, matched without regard to letter case. `.githooks/pre-commit`
+      # carries the same list: keep its `DENY` equal to the built-in patterns plus `guard-patterns`.
+      guard: true
+      guard-patterns: 'sentinel-key\.php$'
 
   # The Integration suite (79 tests, FR1 through FR7 over a real WordPress) and the kill-switch suite
   # (6 tests, its own process), as `composer test` runs them locally.
@@ -122,7 +114,7 @@ jobs:
   # The one check a ruleset requires from this workflow. Keep `needs:` naming the call and every plain job.
   ci:
     name: CI
-    needs: [checks, guard, integration]
+    needs: [checks, integration]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5

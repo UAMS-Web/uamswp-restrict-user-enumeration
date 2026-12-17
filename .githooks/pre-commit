@@ -14,7 +14,14 @@
 # against each staged path. To allow a file that matches, change the list
 # below in the same pull request that adds it.
 #
+# CI runs the same check: the shared chain's `guard` job, with its built-in
+# patterns plus the `guard-patterns` input in .github/workflows/ci.yml. Keep
+# DENY equal to those two together. The chain lets a tracked .env.example
+# through; this hook does not.
+#
 # POSIX sh only. No dependency beyond git.
+#
+# cspell:ignore ACMR
 
 DENY='
 sentinel-key\.php$
