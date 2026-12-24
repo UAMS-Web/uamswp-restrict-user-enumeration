@@ -61,7 +61,7 @@ jobs:
   checks:
     # Pinned to a release tag, never a branch or a commit, so a change to the chain reaches this
     # plugin only when the pin moves.
-    uses: UAMS-Web/uams-ci-workflows/.github/workflows/ci.yml@v0.34.0
+    uses: UAMS-Web/uams-ci-workflows/.github/workflows/ci.yml@v0.35.0
     with:
       linux-only: true
       mutate-paths: uamswp-restrict-user-enumeration.php
@@ -99,7 +99,7 @@ jobs:
       # and exports the `WP_TESTS_*` variables `tests/Integration/wp-tests-config.php` reads. Pinned to the
       # same tag as the call above; move the two together.
       - name: Set up the WordPress integration environment
-        uses: UAMS-Web/uams-ci-workflows/.github/actions/wordpress-integration@v0.30.1
+        uses: UAMS-Web/uams-ci-workflows/.github/actions/wordpress-integration@v0.35.0
         with:
           # `tests/Integration/composer.lock` is not tracked, so the version is named here. Keep it on
           # the release line of the `wp-phpunit/wp-phpunit` constraint in `tests/Integration/composer.json`.
