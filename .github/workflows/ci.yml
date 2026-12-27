@@ -6,7 +6,7 @@ name: CI
 #
 # The lint, static-analysis and unit chain is the shared one, `UAMS-Web/uams-ci-workflows`,
 # called by the `checks` job, so this repository carries no copy of it that drifts. The call
-# runs on Linux only, runs mutation testing on the plugin file (`composer mutate` names every Unit test
+# runs the unit tests on Linux, Windows and macOS, runs mutation testing on the plugin file (`composer mutate` names every Unit test
 # file, see its description in `composer.json`), parses the plugin file under its declared floor, and runs the Pest Unit suite as
 # `composer test:unit`. The PHPUnit Integration and kill-switch suites need MySQL and a WordPress
 # core, so the plain `integration` job below runs them. `phpcs` runs the WordPress security sniffs
@@ -63,7 +63,9 @@ jobs:
     # plugin only when the pin moves.
     uses: UAMS-Web/uams-ci-workflows/.github/workflows/ci.yml@v0.30.1
     with:
-      linux-only: true
+      # The unit tests run on Linux, Windows and macOS; the chain decides which other jobs do
+      # (UAMS-Web/uams-claude-skills#1387).
+      linux-only: false
       mutate-paths: uamswp-restrict-user-enumeration.php
       mutate-ignore-paths: uamswp-restrict-user-enumeration.php
       global-test-symbols: false
