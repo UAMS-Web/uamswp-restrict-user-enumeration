@@ -238,7 +238,7 @@ if (! defined('UAMSWP_RUE_VERSION')) { // @pest-mutate-ignore: RemoveNot
     {
         return function ($request) use ($original) {
             // Core passes the request to a permission callback. PHPStan reads this tag, not a PHPDoc on the closure.
-            /** @var WP_REST_Request $request */
+            /** @var WP_REST_Request<array<string, mixed>> $request */
             if (! is_user_logged_in()) {
                 /** This filter is documented in uamswp-restrict-user-enumeration.php */
                 if (apply_filters('uamswp_rue_block_rest_request', true, $request)) {
