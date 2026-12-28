@@ -236,6 +236,9 @@ if (! defined('UAMSWP_RUE_VERSION')) { // @pest-mutate-ignore: RemoveNot
      */
     function uamswp_rue_wrap_permission_callback($original)
     {
+        /**
+         * @param  WP_REST_Request  $request  The request core passes to a permission callback.
+         */
         return function ($request) use ($original) {
             if (! is_user_logged_in()) {
                 /** This filter is documented in uamswp-restrict-user-enumeration.php */
